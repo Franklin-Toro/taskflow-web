@@ -41,3 +41,19 @@ async function pedir(ruta, opciones = {}) {
 export function obtenerProyectos() {
   return pedir('/proyectos')
 }
+
+export function obtenerTareas(proyectoId) {
+  return pedir(`/tareas?proyecto_id=${proyectoId}`)
+}
+
+export function obtenerMiUsuario() {
+  return pedir('/usuarios/me')
+}
+
+export function crearTarea(datos) {
+  return pedir('/tareas', {
+    method: 'POST',
+    headers: { 'Content-Type':' application/json' },
+    body:JSON.stringify(datos)
+  })
+}
