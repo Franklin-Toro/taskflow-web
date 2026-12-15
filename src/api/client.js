@@ -15,3 +15,29 @@ export async function login(email, password) {
 
   return respuesta.json()
 }
+
+function obtenerToken() {
+  return localStorage.getItem('token')
+}
+
+async function pedir(ruta, opciones = {}) {
+  const respuesta = await fetch(`${API_URL}${ruta}`, {
+    ...opciones,
+    headers: {
+      ...opciones.headers,
+      Authorization: `Bearer ${obtenerToken()}`,
+    },
+  })
+
+  if (!respuesta.ok) {
+    const error = new Error('Error en la peticion')
+    error.estado = respuesta.status
+    throw error
+  }
+
+  return respuesta.json()
+}
+
+export function obtenerProyectos() {
+  return pedir('/proyectos')
+}
